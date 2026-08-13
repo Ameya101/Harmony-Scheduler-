@@ -257,7 +257,7 @@ def solve(request: ScheduleRequest) -> ScheduleResult:
 
     # ------------------------------------------------------------------
     # Solve
-    # FIX #1: num_workers=8 + random_seed=42 — faster AND deterministic
+    # num_workers=1 + random_seed=42 — deterministic: same input → same output
     # ------------------------------------------------------------------
     solver = cp_model.CpSolver()
     solver.parameters.max_time_in_seconds = request.time_limit_seconds
